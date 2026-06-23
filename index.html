@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit-01 Connected Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+    
+    <header class="top-status-bar">
+        <div class="connection">
+            <div class="signal-bars"><span></span><span></span><span></span></div>
+            UNIT-01 <span id="connection-status">CONNECTED</span>
+        </div>
+        <div class="system-alert-icon">⚠</div>
+    </header>
+
+    <main class="app-content">
+        
+        <div class="card operator-card">
+            <div class="avatar-box">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <div class="avatar-dot"></div>
+            </div>
+            <div class="operator-info">
+                <h3>OPERATOR: ADMIN 1</h3>
+                <p>STATUS: AUTHORIZED ACCESS</p>
+            </div>
+        </div>
+
+        <div class="system-stable-bar">
+            <div class="status-indicator">SYSTEM OPERATIONAL</div>
+            <div class="uptime-text">UPTIME: <span id="uptime-field">142:08:44:12</span></div>
+        </div>
+
+        <section class="card vibration-node">
+            <div class="card-header">
+                <div>ENVIRONMENT MONITOR</div>
+                <div>ID: EV-882</div>
+            </div>
+            <div class="vibration-body">
+                <div class="status-badge" id="main-status-badge">
+                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+                    SECURE
+                </div>
+                <div class="timestamp-label" id="status-label">SYSTEM NOMINAL</div>
+                <div class="timestamp-val" id="timestamp-field">STABLE</div>
+            </div>
+        </section>
+
+        <section class="card motion-node">
+            <div class="card-header">
+                <div>INERTIAL MEASUREMENT UNIT (IMU)</div>
+                <div>ID: AX-304</div>
+            </div>
+            <div class="axis-grid">
+                <div class="axis-box"><div class="axis-label">X-AXIS</div><div class="axis-value" id="axis-x">0.00</div></div>
+                <div class="axis-box"><div class="axis-label">Y-AXIS</div><div class="axis-value" id="axis-y">0.00</div></div>
+                <div class="axis-box"><div class="axis-label">Z-AXIS</div><div class="axis-value" id="axis-z">1.00</div></div>
+            </div>
+            <div class="chart-container">
+                <div class="chart-label">DISPLACEMENT TELEMETRY (REAL-TIME)</div>
+                <canvas id="sparkline"></canvas>
+            </div>
+        </section>
+
+        <section class="card temp-node">
+            <div class="card-header">
+                <div>CURRENT TEMPERATURE</div>
+                <div style="color: var(--accent-secondary)">STABLE</div>
+            </div>
+            <div class="temp-display"><span id="temp-field">24.2</span><span>°C</span></div>
+            <div class="temp-footer">
+                <div class="normal-range-badge">OPTIMAL</div>
+                <div class="variance-text">±0.02% VAR</div>
+            </div>
+        </section>
+
+        <section class="card storage-node">
+            <div class="card-header">
+                <div>NEURAL BUFFER PROFILE</div>
+                <div>ST-PROC-V2</div>
+            </div>
+            <div class="storage-body">
+                <div class="storage-left">
+                    <div class="storage-title">MEMORY ALLOCATION</div>
+                    <div class="storage-desc">High-speed telemetry buffer active. Synchronizing with cloud node...</div>
+                    <div class="storage-blocks">
+                        <div class="block filled"></div>
+                        <div class="block filled"></div>
+                        <div class="block filled"></div>
+                        <div class="block filled"></div>
+                        <div class="block filled"></div>
+                        <div class="block filled"></div>
+                        <div class="block filled"></div>
+                        <div class="block"></div>
+                        <div class="block"></div>
+                        <div class="block"></div>
+                        <div class="block"></div>
+                        <div class="block"></div>
+                    </div>
+                </div>
+                <div class="storage-ring-box">
+                    <div class="ring-val">68%</div>
+                    <div class="ring-lbl">LOAD</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card water-node">
+            <div class="card-header">
+                <div>WATER LEVEL</div>
+                <div>ID: WL-402</div>
+            </div>
+            <div class="water-body" style="text-align: center; padding: 15px 0;">
+                <div id="water-status-text" style="font-size: 32px; font-weight: 700; color: var(--accent-secondary); letter-spacing: 2px;">DRY</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 5px; font-family: 'Share Tech Mono', monospace;">FLUID DETECTION STATUS</div>
+            </div>
+            <div class="water-footer" style="margin-top: auto; height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden; border: 1px solid var(--card-border);">
+                <div id="water-bar" style="width: 0%; height: 100%; background: var(--accent-primary); transition: all 0.5s ease; box-shadow: 0 0 10px var(--accent-primary);"></div>
+            </div>
+        </section>
+
+        <section class="geospatial-card">
+            <div class="geospatial-label">GEOSPATIAL VECTOR: 40.7128° N, 74.0060° W</div>
+        </section>
+
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
